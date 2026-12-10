@@ -69,17 +69,36 @@ else if ($action == 'delete') {
         exit;
     }
 }
- else if ($action == 'forget_password') {
-    $email = $_POST['email'] ?? "";
-    $pass  = $_POST['pass'] ?? "";
-    if ($email != "" && $pass != "") {
-        $query     = "select * from students where email='$email' ";
-        $result    = mysqli_query($connection, $query);
-        $total_row = mysqli_num_rows($result);
-        if ($total_row > 0) {
-            $data = mysqli_fetch_assoc($result);
-            if (password_verify($pass, $data['password']))
+//  else if ($action == 'forget_password') {
+//     $email = $_POST['email'] ?? "";
+//     $pass  = $_POST['pass'] ?? "";
+//     if ($email != "" && $pass != "") {
+//         $query     = "select * from students where email='$email' ";
+//         $result    = mysqli_query($connection, $query);
+//         $total_row = mysqli_num_rows($result);
+//         if ($total_row > 0) {
+//             $data = mysqli_fetch_assoc($result);
+//             if (password_verify($pass, $data['password']))
         
-    $_SESSION['id'] = $data['id'] ?? '';
-    header("location:all-users.php");
-    exit;}}}
+//     $_SESSION['id'] = $data['id'] ?? '';
+//     header("location:all-users.php");
+//     exit;}}}
+else if ($action == 'forget_password') {
+    $email   = $_POST['email'] ?? "";
+    $newPass = $_POST['pass'] ?? "";
+    if ($email != "" && $newPass != "") {
+        $query  = "select * from students where email='$email' ";
+        $result = mysqli_query($connection, $query);
+        if (mysqli_num_rows($result) > 0) {
+            $hashed = password_hash($newPass, PASSWORD_BCRYPT);
+            $query  = "update students set password='$hashed' where email='$email'";
+            mysqli_query($connection, $query);
+            header("location:login.php");
+            exit;
+        } else {
+            echo "No user is registered in this email";
+        }
+    } else {
+        echo "Email or new password is empty";
+    }
+}
