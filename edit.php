@@ -15,17 +15,37 @@ if (!$data) {
 }
 ?>
 <!DOCTYPE html>
-<html>
-<body>
-    <h2>Edit your information</h2>
-    <form action="tasks.php" method="POST">
-        <label>Name:</label><br>
-        <input type="text" name="username" value="<?php echo $data['name']; ?>"><br><br>
-        <label>Email:</label><br>
-        <input type="email" name="email" value="<?php echo $data['email']; ?>"><br><br>
-        <input type="hidden" name="action" value="edit">
-        <input type="hidden" name="user-id" value="<?php echo $data['id']; ?>">
-        <input type="submit" value="Update">
-    </form>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit information</title>
+    <link rel="stylesheet" href="assets/assets.css">
+</head>
+<body class="form-page">
+    <main class="page">
+        <section class="sheet">
+            <h1>Edit your information</h1>
+            <p class="lead">Update your name or email address, then save.</p>
+
+            <form action="tasks.php" method="POST">
+                <div class="field">
+                    <label for="edit-name">Name</label>
+                    <input id="edit-name" type="text" name="username" value="<?php echo $data['name']; ?>">
+                </div>
+                <div class="field">
+                    <label for="edit-email">Email</label>
+                    <input id="edit-email" type="email" name="email" value="<?php echo $data['email']; ?>">
+                </div>
+                <input type="hidden" name="action" value="edit">
+                <input type="hidden" name="user-id" value="<?php echo $data['id']; ?>">
+                <button class="btn" type="submit">Save changes</button>
+            </form>
+
+            <div class="links">
+                <a href="all-users.php">Back to all users</a>
+            </div>
+        </section>
+    </main>
 </body>
 </html>
